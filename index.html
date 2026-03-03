@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075E54">
+    <meta name="description" content="Chat Easy - تطبيق دردشة احترافي">
+    <title>Chat Easy - شات إيزي</title>
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--خطوط عربي-->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة الترحيب الرئيسية -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <!-- الشعار -->
+            <div class="app-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h1>Chat Easy</h1>
+                <p class="tagline">شات سهل وآمن</p>
+            </div>
+            
+            <!-- المميزات -->
+            <div class="welcome-features">
+                <div class="feature">
+                    <i class="fas fa-user-friends"></i>
+                    <span>تواصل مع أصدقائك</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-image"></i>
+                    <span>مشاركة الصور والفيديو</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-microphone"></i>
+                    <span>إرسال رسائل صوتية</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <span>إنشاء جروبات</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bell"></i>
+                    <span>إشعارات فورية</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>محادثات آمنة</span>
+                </div>
+            </div>
+            
+            <!-- زر البداية -->
+            <button class="get-started-btn" onclick="goToLogin()">
+                <span>ابدأ الآن</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <!-- الصانع -->
+            <p class="creator-credit">صنع بـ ❤️ بواسطة <span>Miron Amgad</span></p>
+        </div>
+        
+        <!-- خلفية جمالية -->
+        <div class="welcome-bg">
+            <div class="bg-circle bg-circle-1"></div>
+            <div class="bg-circle bg-circle-2"></div>
+            <div class="bg-circle bg-circle-3"></div>
+            <div class="bg-circle bg-circle-4"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase functions
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+        
+        // Firebase configuration - يتم تعيينه من ملف script.js
+        window.firebaseConfig = {};
+        
+        // Initialize Firebase
+        let app;
+        let auth;
+        
+        window.initFirebaseApp = function(config) {
+            try {
+                app = initializeApp(config);
+                auth = getAuth(app);
+                window.auth = auth;
+                console.log('✅ Firebase تم تهيئته بنجاح');
+                
+                // التحقق من حالة المستخدم
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        console.log('المستخدم مسجل الدخول:', user.email);
+                        window.currentUser = user;
+                        // التوجيه للصفحة الرئيسية
+                        if(window.location.pathname.includes('index.html') || window.location.pathname.endsWith('/')) {
+                            window.location.href = 'chat.html';
+                        }
+                    } else {
+                        console.log('لا يوجد مستخدم مسجل');
+                    }
+                });
+            } catch (error) {
+                console.error('خطأ في تهيئة Firebase:', error);
+            }
+        };
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

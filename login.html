@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075E54">
+    <title>دخول - Chat Easy</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-screen" id="loginScreen">
+        <div class="auth-container">
+            <!-- زر العودة -->
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <!-- الشعار -->
+            <div class="auth-logo">
+                <div class="logo-icon small">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h1>Chat Easy</h1>
+                <p>تسجيل الدخول لحسابك</p>
+            </div>
+            
+            <!-- نموذج تسجيل الدخول -->
+            <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                <!-- حقل البريد الإلكتروني -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                
+                <!-- حقل كلمة المرور -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <!-- زر تسجيل الدخول -->
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>دخول</span>
+                </button>
+                
+                <!-- رابطنسيت كلمة المرور -->
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPassword()">نسيت كلمة المرور؟</a>
+                </div>
+            </form>
+            
+            <!-- رابط إنشاء حساب -->
+            <div class="auth-footer">
+                <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+            </div>
+            
+            <!-- رسالة الخطأ -->
+            <div class="error-message" id="loginError"></div>
+            
+            <!-- الصانع -->
+            <p class="creator-credit">صنع بـ ❤️ بواسطة <span>Miron Amgad</span></p>
+        </div>
+        
+        <!-- خلفية جمالية -->
+        <div class="auth-bg">
+            <div class="bg-circle bg-circle-1"></div>
+            <div class="bg-circle bg-circle-2"></div>
+        </div>
+    </div>
+
+    <!-- نافذةنسيت كلمة المرور -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>استعادة كلمة المرور</h2>
+                <button class="close-modal" onclick="closeModal('forgotPasswordModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>أدخل بريدك الإلكتروني لإرسال رابط استعادة كلمة المرور</p>
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input type="email" id="resetEmail" placeholder="البريد الإلكتروني">
+                </div>
+                <button class="auth-submit-btn" onclick="sendPasswordReset()">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال رابط الاستعادة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

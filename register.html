@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075E54">
+    <title>إنشاء حساب - Chat Easy</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-screen" id="registerScreen">
+        <div class="auth-container">
+            <!-- زر العودة -->
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <!-- الشعار -->
+            <div class="auth-logo">
+                <div class="logo-icon small">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h1>Chat Easy</h1>
+                <p>إنشاء حساب جديد</p>
+            </div>
+            
+            <!-- نموذج إنشاء الحساب -->
+            <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                <!-- صورة البروفايل -->
+                <div class="profile-image-section">
+                    <div class="profile-image-preview" id="profilePreview" onclick="document.getElementById('profileImageInput').click()">
+                        <i class="fas fa-camera"></i>
+                        <span>إضافة صورة</span>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*" hidden onchange="handleProfileImage(this)">
+                </div>
+                
+                <!-- حقل الاسم -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" id="registerName" placeholder="اسم المستخدم" required minlength="3" maxlength="20">
+                </div>
+                
+                <!-- حقل البريد الإلكتروني -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input type="email" id="registerEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                
+                <!-- حقل كلمة المرور -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" id="registerPassword" placeholder="كلمة المرور" required minlength="6">
+                    <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <!-- حقل تأكيد كلمة المرور -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" id="registerConfirmPassword" placeholder="تأكيد كلمة المرور" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('registerConfirmPassword')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <!-- زر إنشاء الحساب -->
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>إنشاء حساب</span>
+                </button>
+            </form>
+            
+            <!-- رابط تسجيل الدخول -->
+            <div class="auth-footer">
+                <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل دخول</a></p>
+            </div>
+            
+            <!-- رسالة الخطأ -->
+            <div class="error-message" id="registerError"></div>
+            
+            <!-- الصانع -->
+            <p class="creator-credit">صنع بـ ❤️ بواسطة <span>Miron Amgad</span></p>
+        </div>
+        
+        <!-- خلفية جمالية -->
+        <div class="auth-bg">
+            <div class="bg-circle bg-circle-1"></div>
+            <div class="bg-circle bg-circle-2"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

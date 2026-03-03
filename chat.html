@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075E54">
+    <meta name="description" content="Chat Easy - تطبيق دردشة احترافي">
+    <title>Chat Easy</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الشاشة الرئيسية للتطبيق -->
+    <div class="app-container" id="appContainer">
+        <!-- القائمة الجانبية (جهات الاتصال + الجموعات) -->
+        <div class="sidebar" id="sidebar">
+            <!-- الهيدر -->
+            <div class="sidebar-header">
+                <div class="user-profile" onclick="showProfileModal()">
+                    <div class="user-avatar" id="currentUserAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="currentUserName">...</span>
+                        <span class="user-status">متصل</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" onclick="showCreateGroupModal()" title="إنشاء مجموعة">
+                        <i class="fas fa-users"></i>
+                    </button>
+                    <button class="action-btn" onclick="logout()" title="تسجيل خروج">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- شريط البحث -->
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="بحث عن محادثات أو أشخاص..." onkeyup="handleSearch(this.value)">
+            </div>
+            
+            <!-- التبويبات -->
+            <div class="chat-tabs">
+                <button class="tab-btn active" onclick="switchChatTab('chats')" id="chatsTabBtn">
+                    <i class="fas fa-comment-alt"></i>
+                    المحادثات
+                </button>
+                <button class="tab-btn" onclick="switchChatTab('groups')" id="groupsTabBtn">
+                    <i class="fas fa-users"></i>
+                    الجروبات
+                </button>
+                <button class="tab-btn" onclick="switchChatTab('contacts')" id="contactsTabBtn">
+                    <i class="fas fa-address-book"></i>
+                    جهات الاتصال
+                </button>
+            </div>
+            
+            <!-- قائمة المحادثات -->
+            <div class="chat-list" id="chatsList">
+                <div class="empty-state" id="emptyChats">
+                    <i class="fas fa-comments"></i>
+                    <p>لا توجد محادثات بعد</p>
+                    <button onclick="switchChatTab('contacts')">ابدأ محادثة جديدة</button>
+                </div>
+            </div>
+            
+            <!-- قائمة الجروبات -->
+            <div class="chat-list" id="groupsList" style="display:none;">
+                <div class="empty-state" id="emptyGroups">
+                    <i class="fas fa-users"></i>
+                    <p>لا توجد جروبات بعد</p>
+                    <button onclick="showCreateGroupModal()">إنشاء مجموعة جديدة</button>
+                </div>
+            </div>
+            
+            <!-- قائمة جهات الاتصال -->
+            <div class="chat-list" id="contactsList" style="display:none;">
+                <div class="empty-state" id="emptyContacts">
+                    <i class="fas fa-user-friends"></i>
+                    <p>لا توجد جهات اتصال</p>
+                    <button onclick="loadAllUsers()">تصفح المستخدمين</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- منطقة المحادثة -->
+        <div class="chat-area" id="chatArea">
+            <!-- رسالة ترحيبية عند عدم اختيار محادثة -->
+            <div class="welcome-chat" id="welcomeChat">
+                <div class="welcome-content">
+                    <div class="logo-icon large">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h1>مرحباً بك في Chat Easy</h1>
+                    <p>اختر محادثة أو جهة اتصال للبدء</p>
+                    <p class="creator">صنع بـ ❤️ بواسطة <span>Miron Amgad</span></p>
+                </div>
+            </div>
+            
+            <!-- شاشة المحادثة الفعلية -->
+            <div class="chat-screen" id="chatScreen" style="display:none;">
+                <!-- هيدر المحادثة -->
+                <div class="chat-header">
+                    <button class="back-btn" onclick="closeChat()">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="chat-user-info" onclick="showChatInfo()">
+                        <div class="chat-avatar" id="chatPartnerAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="chat-user-details">
+                            <span class="chat-user-name" id="chatPartnerName">...</span>
+                            <span class="chat-user-status" id="chatPartnerStatus">...</span>
+                        </div>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button onclick="toggleVoiceCall()" title="مكالمة صوتية">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button onclick="toggleVideoCall()" title="مكالمة فيديو">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button onclick="showChatInfo()" title="معلومات">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- الرسائل -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="chat-start-message" id="chatStartMessage">
+                        <i class="fas fa-comments"></i>
+                        <p>هذه بداية المحادثة</p>
+                        <span id="chatStartTime"></span>
+                    </div>
+                </div>
+                
+                <!-- منطقة إدخال الرسالة -->
+                <div class="message-input-area">
+                    <!-- أزرار الوسائط -->
+                    <button class="media-toggle" onclick="toggleMediaPanel()" title="مرفقات">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    
+                    <!-- لوحة المرفقات -->
+                    <div class="media-panel" id="mediaPanel">
+                        <button onclick="triggerFileInput('imageInput')" title="صورة">
+                            <i class="fas fa-image"></i>
+                            <span>صورة</span>
+                        </button>
+                        <button onclick="triggerFileInput('cameraInput')" title="كاميرا">
+                            <i class="fas fa-camera"></i>
+                            <span>كاميرا</span>
+                        </button>
+                        <button onclick="triggerFileInput('voiceInput')" title="رسالة صوتية">
+                            <i class="fas fa-microphone"></i>
+                            <span>صوت</span>
+                        </button>
+                        <button onclick="triggerFileInput('fileInput')" title="ملف">
+                            <i class="fas fa-file"></i>
+                            <span>ملف</span>
+                        </button>
+                    </div>
+                    
+                    <!-- حقول الملفات -->
+                    <input type="file" id="imageInput" accept="image/*" hidden onchange="handleMediaUpload(this, 'image')">
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleMediaUpload(this, 'camera')">
+                    <input type="file" id="voiceInput" accept="audio/*" hidden onchange="handleMediaUpload(this, 'voice')">
+                    <input type="file" id="fileInput" hidden onchange="handleMediaUpload(this, 'file')">
+                    
+                    <!-- حقل الرسالة -->
+                    <input type="text" id="messageInput" placeholder="اكتب رسالة..." onkeyup="handleMessageInput(this)">
+                    
+                    <!-- زر الإرسال -->
+                    <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <!-- تسجيل الصوت -->
+                <div class="voice-recorder" id="voiceRecorder" style="display:none;">
+                    <button class="cancel-record" onclick="cancelVoiceRecording()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="recording-indicator">
+                        <span class="recording-dot"></span>
+                        <span class="recording-time" id="recordingTime">0:00</span>
+                    </div>
+                    <button class="send-voice" onclick="sendVoiceMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء مجموعة -->
+    <div class="modal" id="createGroupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إنشاء مجموعة جديدة</h2>
+                <button class="close-modal" onclick="closeModal('createGroupModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- صورة المجموعة -->
+                <div class="group-image-section">
+                    <div class="group-image-preview" id="groupImagePreview" onclick="document.getElementById('groupImageInput').click()">
+                        <i class="fas fa-camera"></i>
+                        <span>إضافة صورة</span>
+                    </div>
+                    <input type="file" id="groupImageInput" accept="image/*" hidden onchange="handleGroupImage(this)">
+                </div>
+                
+                <!-- اسم المجموعة -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <input type="text" id="groupName" placeholder="اسم المجموعة">
+                </div>
+                
+                <!-- وصف المجموعة -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <input type="text" id="groupDescription" placeholder="وصف المجموعة (اختياري)">
+                </div>
+                
+                <!-- إضافة الأعضاء -->
+                <div class="add-members-section">
+                    <h3>إضافة أعضاء</h3>
+                    <div class="members-list" id="groupMembersList"></div>
+                </div>
+                
+                <button class="auth-submit-btn" onclick="createGroup()">
+                    <i class="fas fa-plus"></i>
+                    إنشاء المجموعة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة معلومات المحادثة -->
+    <div class="modal" id="chatInfoModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>معلومات المحادثة</h2>
+                <button class="close-modal" onclick="closeModal('chatInfoModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="chatInfoContent">
+                <!-- سيتم ملؤه ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الملف الشخصي -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>الملف الشخصي</h2>
+                <button class="close-modal" onclick="closeModal('profileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- تغيير الصورة -->
+                <div class="profile-image-section">
+                    <div class="profile-image-preview large" id="profileImageLarge" onclick="document.getElementById('editProfileImageInput').click()">
+                        <i class="fas fa-camera"></i>
+                        <span>تغيير الصورة</span>
+                    </div>
+                    <input type="file" id="editProfileImageInput" accept="image/*" hidden onchange="handleProfileImageEdit(this)">
+                </div>
+                
+                <!-- تغيير الاسم -->
+                <div class="input-field">
+                    <div class="field-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" id="editProfileName" placeholder="اسم المستخدم">
+                </div>
+                
+                <button class="auth-submit-btn" onclick="updateProfile()">
+                    <i class="fas fa-save"></i>
+                    حفظ التغييرات
+                </button>
+                
+                <!-- زر تسجيل الخروج -->
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل خروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة جهة اتصال -->
+    <div class="modal" id="addContactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة جهة اتصال</h2>
+                <button class="close-modal" onclick="closeModal('addContactModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchUserInput" placeholder="ابحث عن مستخدم..." onkeyup="searchUsers(this.value)">
+                </div>
+                <div class="users-search-results" id="usersSearchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الوسائط -->
+    <div class="media-viewer" id="mediaViewer" onclick="closeMediaViewer()">
+        <button class="close-viewer" onclick="closeMediaViewer()">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="viewerImage" src="" alt="">
+        <video id="viewerVideo" controls></video>
+        <audio id="viewerAudio" controls></audio>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="notification-text">
+                <span class="notification-title"></span>
+                <span class="notification-body"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
